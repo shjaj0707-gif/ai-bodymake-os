@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "DATE=$(date +%Y-%m-%d); DEVLOG_DIR=\"$HOME/ai-bodymake-os/devlog\"; DEVLOG_FILE=\"$DEVLOG_DIR/$DATE.md\"; TEMPLATE=\"$DEVLOG_DIR/_template.md\"; NUM=$(ls \"$DEVLOG_DIR\"/[0-9]*.md 2>/dev/null | wc -l | tr -d \" \"); if [ ! -f \"$DEVLOG_FILE\" ]; then cp \"$TEMPLATE\" \"$DEVLOG_FILE\"; sed -i \"\" \"s/YYYY-MM-DD/$DATE/g\" \"$DEVLOG_FILE\"; sed -i \"\" \"s/#000/#$(printf \"%03d\" $((NUM+1)))/g\" \"$DEVLOG_FILE\"; echo \"{\\\"systemMessage\\\": \\\"devlog\\/$DATE.md を作成しました。内容を更新してください。\\\"}\"; else echo \"{\\\"systemMessage\\\": \\\"devlog\\/$DATE.md は既に存在します。\\\"}\"; fi",
+            "statusMessage": "devlog を確認中..."
+          }
+        ]
+      }
+    ]
+  }
+}
